@@ -1,0 +1,123 @@
+dataset_path: data/raw/Aqsol_300.csv
+
+smiles_column: Drug
+
+target_column: Y
+
+random_state: 42
+
+test_size: 0.2
+
+cv_folds: 5
+
+feature_sets:
+
+  Descriptor Sets
+  - mordred
+  - padel
+  - mordred+padel
+
+  Fingerprint Sets
+  - morgan1024
+  - morgan2048
+  - maccs
+  - avalon
+  - atompair
+  - torsion
+
+  Mordred + Fingerprints
+  - mordred+morgan1024
+  - mordred+morgan2048
+  - mordred+maccs
+  - mordred+avalon
+  - mordred+atompair
+  - mordred+torsion
+
+  PaDEL + Fingerprints
+  - padel+morgan1024
+  - padel+morgan2048
+  - padel+maccs
+  - padel+avalon
+  - padel+atompair
+  - padel+torsion
+
+Large Hybrids: 
+
+  - mordred+padel+ morgan1024
+  - mordred+padel+morgan2048
+  - mordred+padel+maccs
+
+splits:
+
+  - random
+
+  - stratified
+
+  - butina
+
+  - umap
+
+selectors:
+  - No_Selection
+
+  - Variance_0.001
+  - Variance_0.01
+  - Variance_0.05
+
+  - KBest_100
+  - KBest_200
+  - KBest_500
+  - KBest_1000
+  - KBest_1500
+
+  - MI_100
+  - MI_200
+  - MI_500
+  - MI_1000
+  - MI_1500
+
+  - Variance_KBest_100
+  - Variance_KBest_200
+  - Variance_KBest_500
+  - Variance_KBest_1000
+  - Variance_KBest_1500
+
+  - Variance_MI_100
+  - Variance_MI_200
+  - Variance_MI_500
+  - Variance_MI_1000
+  - Variance_MI_1500
+
+
+algorithms:
+
+  - RandomForest
+
+  - ExtraTrees
+
+  - LightGBM
+
+  - XGBoost
+
+  - CatBoost
+
+  - SVR
+
+  - ElasticNet
+
+  - KNN
+
+  - KernelRidge
+
+  - DecisionTree
+
+  - ExtraTree
+
+  - MLP
+
+  - GradientBoosting
+
+  - HistGradientBoosting
+  
+  
+ 
